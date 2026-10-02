@@ -13,7 +13,7 @@ import { LiaCheckSolid } from "react-icons/lia";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import dayjs from "dayjs";
 
-import { useStoreContext } from "../../contextApi/contextApi";
+import { useStoreContext } from "../../contextApi/ContextApi";
 import api from "../../api/api";
 import Graph from "./Graph";
 

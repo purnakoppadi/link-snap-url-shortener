@@ -2,7 +2,7 @@ import React from "react";
 import Card from "./Card";
 import { motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
-import { useStoreContext } from "../contextApi/contextApi";
+import { useStoreContext } from "../contextApi/ContextApi";
 
 const LandingPage = () => {
   const navigate = useNavigate();

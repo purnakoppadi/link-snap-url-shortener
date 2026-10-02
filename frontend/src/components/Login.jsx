@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import TextField from "./TextField";
 import api from "../api/api";
 import toast from "react-hot-toast";
-import { useStoreContext } from "../contextApi/contextApi";
+import { useStoreContext } from "../contextApi/ContextApi";
 
 const Login = () => {
   const [loader, setLoader] = useState(false);

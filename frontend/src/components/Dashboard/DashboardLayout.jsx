@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Graph from "./Graph";
-import { useStoreContext } from "../../contextApi/contextApi";
+import { useStoreContext } from "../../contextApi/ContextApi";
 import {
   useFetchMyShortUrls,
   useFetchTotalClicks,
