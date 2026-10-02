@@ -20,7 +20,7 @@ ChartJS.register(
 );
 
 const Graph = ({ graphData }) => {
-  const labels = graphData?.map((item, i) => `${item.clickDate}`);
+  const labels = graphData?.map((item) => item.clickDate);
   const userPerDaya = graphData?.map((item) => item.count);
 
   const data = {
@@ -30,18 +30,15 @@ const Graph = ({ graphData }) => {
         : ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
     datasets: [
       {
-        label: "Total Clicks",
+        label: "Clicks",
         data:
          graphData.length > 0
             ? userPerDaya
             : [1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1],
         backgroundColor:
-         graphData.length > 0 ? "#3b82f6" : "rgba(54, 162, 235, 0.1)",
-        borderColor: "#1D2327",
-        pointBorderColor: "red",
-        fill: true,
-        tension: 0.4,
-        barThickness: 20,
+         graphData.length > 0 ? "#6366f1" : "rgba(99, 102, 241, 0.1)",
+        borderRadius: 4,
+        barThickness: 24,
         categoryPercentage: 1.5,
         barPercentage: 1.5,
       },
@@ -53,14 +50,27 @@ const Graph = ({ graphData }) => {
     responsive: true,
     plugins: {
       legend: {
-        display: true,
+        display: false,
       },
+      tooltip: {
+        backgroundColor: "#1e293b",
+        padding: 12,
+        titleFont: { size: 13, family: "Inter" },
+        bodyFont: { size: 14, family: "Inter" },
+        displayColors: false,
+        cornerRadius: 8,
+      }
     },
     scales: {
       y: {
         beginAtZero: true,
+        grid: {
+          color: "#f1f5f9",
+          drawBorder: false,
+        },
         ticks: {
-          // stepSize: 1,
+          color: "#64748b",
+          font: { family: "Inter", size: 12 },
           callback: function (value) {
             if (Number.isInteger(value)) {
               return value.toString();
@@ -68,37 +78,21 @@ const Graph = ({ graphData }) => {
             return "";
           },
         },
-        title: {
-          display: true,
-          text: "Number Of Clicks",
-          font: {
-            family: "Arial",
-            size: 16,
-            weight: "bold",
-            color: "#FF0000",
-          },
-        },
       },
       x: {
-        beginAtZero: true,
-        // ticks: {
-        //   stepSize: 1,
-        // },
-        title: {
-          display: true,
-          text: "Date",
-          font: {
-            family: "Arial",
-            size: 16,
-            weight: "bold",
-            color: "#FF0000",
-          },
+        grid: {
+          display: false,
+          drawBorder: false,
+        },
+        ticks: {
+          color: "#64748b",
+          font: { family: "Inter", size: 12 },
         },
       },
     },
   };
 
-  return <Bar className=" w-full" data={data} options={options}></Bar>;
+  return <Bar className="w-full" data={data} options={options} />;
 };
 
 export default Graph;

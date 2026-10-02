@@ -1,12 +1,17 @@
 import React from "react";
 
-const Card = ({ title, desc }) => {
+const Card = ({ title, desc, icon }) => {
   return (
-    <div>
-      <div className="shadow-md shadow-slate-400 border flex flex-col px-4 py-8 gap-3 rounded-sm">
-        <h1 className="text-slate-900 text-xl font-bold">{title}</h1>
-        <p className="text-slate-700 text-sm">{desc}</p>
+    <div className="group h-full bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-card hover:border-indigo-100 transition-all duration-300 flex flex-col">
+      <div className="w-12 h-12 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-6 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
+        {icon || (
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        )}
       </div>
+      <h3 className="text-xl font-semibold text-slate-800 mb-3">{title}</h3>
+      <p className="text-slate-600 leading-relaxed text-sm flex-grow">{desc}</p>
     </div>
   );
 };

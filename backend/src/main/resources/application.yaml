@@ -3,19 +3,19 @@ spring:
     name: url-shortener-sb
 
   datasource:
-    url: ${DATABASE_URL}
-    username: ${DATABASE_USERNAME}
-    password: ${DATABASE_PASSWORD}
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/urlshortenerdb}
+    username: ${DATABASE_USERNAME:root}
+    password: ${DATABASE_PASSWORD:Purna@12345}
 
   jpa:
     hibernate:
       ddl-auto: update
     properties:
       hibernate:
-        dialect:  ${DATABASE_DIALECT}
+        dialect: ${DATABASE_DIALECT:org.hibernate.dialect.MySQLDialect}
 
 jwt:
-  secret:  ${JWT_SECRET}
+  secret: ${JWT_SECRET:Zs7U1mZ1HibbcVJWFSF8ZaeCnZmAw4NcrfIDp0LlydL}
   expiration: 172800000
 
 logging:
@@ -24,4 +24,4 @@ logging:
     org.url.shortener: DEBUG
 
 frontend:
-  url: ${FRONTEND_URL}
+  url: ${FRONTEND_URL:http://localhost:5173}
